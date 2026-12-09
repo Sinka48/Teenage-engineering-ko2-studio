@@ -1,6 +1,6 @@
 {
   "name": "ko2-studio",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Unofficial browser companion studio for the teenage engineering EP-133 K.O. II (WebMIDI, works offline).",
   "author": "s1nka (https://github.com/Sinka48)",
   "license": "MIT",

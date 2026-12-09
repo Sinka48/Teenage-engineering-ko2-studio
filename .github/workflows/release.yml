@@ -1,7 +1,10 @@
 name: Release offline file
+# Every push to main refreshes the release named after package.json's version,
+# with the single offline HTML file attached.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -17,8 +20,14 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: cp dist/index.html KO2-Studio.html
+      - id: v
+        run: echo "tag=v$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.v.outputs.tag }}
+          name: KO2 Studio ${{ steps.v.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
           files: KO2-Studio.html
           body: |
             Download **KO2-Studio.html**, open it in Chrome or Edge, and it works offline (no install, no internet).
