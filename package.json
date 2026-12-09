@@ -1,0 +1,43 @@
+{
+  "name": "ko2-studio",
+  "version": "0.1.0",
+  "description": "Unofficial browser companion studio for the teenage engineering EP-133 K.O. II (WebMIDI, works offline).",
+  "author": "s1nka (https://github.com/Sinka48)",
+  "license": "MIT",
+  "homepage": "https://sinka48.github.io/Teenage-engineering-ko2-studio/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sinka48/Teenage-engineering-ko2-studio.git"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:ml": "node scripts/build-ml.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0",
+    "@fontsource/share-tech-mono": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "dseg": "^0.46.0",
+    "fflate": "^0.8.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@spotify/basic-pitch": "^1.0.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.7",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.0"
+  }
+}
