@@ -118,7 +118,7 @@ Tips:
 
 ## Build from source
 
-Requires Node.js 20+.
+Requires Node.js 22+.
 
 ```sh
 npm install
