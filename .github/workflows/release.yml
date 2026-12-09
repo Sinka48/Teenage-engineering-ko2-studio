@@ -1,0 +1,25 @@
+name: Release offline file
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: cp dist/index.html KO2-Studio.html
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: KO2-Studio.html
+          body: |
+            Download **KO2-Studio.html**, open it in Chrome or Edge, and it works offline (no install, no internet).
+            Unofficial, fan-made, not affiliated with teenage engineering.
