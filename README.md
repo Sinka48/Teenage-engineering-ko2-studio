@@ -128,7 +128,7 @@ npm run build      # dist/index.html — the single offline file
 npm run build:ml   # dist/ml/ — optional voice-to-notes engine (Basic Pitch + TensorFlow.js)
 ```
 
-Pushing to `main` runs the tests and deploys `dist/` to GitHub Pages
+Pushing to `main` runs the tests, publishes `dist/` to the `gh-pages` branch (GitHub Pages) and refreshes the release
 (`.github/workflows/pages.yml`).
 
 Tech: TypeScript, React, Zustand, Vite (single-file build), Web Audio, WebMIDI (TE SysEx file protocol).
